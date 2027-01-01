@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/*.sqlite3
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+engine/stockfish
+engine/stockfish.exe
+engine/stockfish-*
+engine/__pycache__/
+qa/
