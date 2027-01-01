@@ -8,6 +8,11 @@ services:
     envVars:
       - key: STOCKFISH_PATH
         value: /usr/games/stockfish
+      # Small engine settings so the app fits in the free 512 MB instance.
+      - key: STOCKFISH_THREADS
+        value: "1"
+      - key: STOCKFISH_HASH_MB
+        value: "16"
 
 # Free plan notes:
 # - The app sleeps after 15 minutes without visitors. The next visit takes
@@ -23,6 +28,10 @@ services:
 #    envVars:
 #      - key: STOCKFISH_PATH
 #        value: /usr/games/stockfish
+#      - key: STOCKFISH_THREADS
+#        value: "1"
+#      - key: STOCKFISH_HASH_MB
+#        value: "16"
 #      - key: CHESS_COACH_DB
 #        value: /var/data/chess_coach.sqlite3
 #    disk:

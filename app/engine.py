@@ -298,12 +298,29 @@ def _static_material_white(board: chess.Board) -> int:
     return int(score)
 
 
-def create_engine(threads: int | None = None, hash_mb: int = 128) -> StockfishEngine | HeuristicEngine:
-    """Use Stockfish when available; otherwise return the labelled fallback."""
+def _env_positive_int(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return default
+
+
+def create_engine(threads: int | None = None, hash_mb: int | None = None) -> StockfishEngine | HeuristicEngine:
+    """Use Stockfish when available; otherwise return the labelled fallback.
+
+    STOCKFISH_THREADS and STOCKFISH_HASH_MB override the defaults, which helps
+    on small hosts such as Render's free 512 MB instance.
+    """
     path = find_stockfish()
     if path is not None:
-        use_threads = threads if threads is not None else max(1, min(4, os.cpu_count() or 1))
-        return StockfishEngine(path, threads=use_threads, hash_mb=hash_mb)
+        if threads is None:
+            threads = _env_positive_int("STOCKFISH_THREADS", max(1, min(4, os.cpu_count() or 1)))
+        if hash_mb is None:
+            hash_mb = _env_positive_int("STOCKFISH_HASH_MB", 128)
+        return StockfishEngine(path, threads=threads, hash_mb=hash_mb)
     return HeuristicEngine()
 
 

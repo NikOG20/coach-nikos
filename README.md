@@ -134,6 +134,8 @@ The optional LLM uses an OpenAI-compatible `/chat/completions` endpoint. It rece
 | Environment variable | Default | Purpose |
 |---|---|---|
 | `STOCKFISH_PATH` | auto-detected | Path to a Stockfish binary. Auto-detection checks `PATH`, common install paths and `./engine`. |
+| `STOCKFISH_THREADS` | up to 4 | Number of Stockfish search threads. Set `1` on small hosts. |
+| `STOCKFISH_HASH_MB` | `128` | Stockfish hash size in MB. Set `16` on small hosts with about 512 MB RAM. |
 | `CHESS_COACH_DB` | `data/chess_coach.sqlite3` | SQLite database file. |
 | `COACH_LLM_API_KEY` | unset | Optional. Enables LLM rewording of coaching text. Without it, the grounded template is used. |
 | `COACH_LLM_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible base URL. |
@@ -163,7 +165,7 @@ The repository includes a `Dockerfile` that installs Stockfish and a `render.yam
 3. Choose **New → Blueprint**, pick the repository, and click **Apply**. Render reads `render.yaml` and builds the Docker image.
 4. When the build finishes, Render gives you a public link such as `https://coach-nikos.onrender.com`. Open it on any device.
 
-Without a blueprint, you can also choose **New → Web Service**, pick the repository, set **Language** to **Docker**, and add the environment variable `STOCKFISH_PATH=/usr/games/stockfish`.
+Without a blueprint, you can also choose **New → Web Service**, pick the repository, set **Language** to **Docker**, and add the environment variables `STOCKFISH_PATH=/usr/games/stockfish`, `STOCKFISH_THREADS=1`, and `STOCKFISH_HASH_MB=16`. On a 512 MB free instance, the smaller hash and one thread keep Stockfish inside the memory limit.
 
 Free plan limits:
 
