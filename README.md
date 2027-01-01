@@ -150,7 +150,27 @@ uvicorn app.main:app --port 3000
 
 Engine depth and line count are chosen in the UI (Quick 10, Standard 12, Deep 14, Very deep 16; MultiPV is fixed at 3). The API accepts `depth` 6-24 and `multi_pv` 1-5.
 
-> **Privacy and exposure:** this is a local study app. It has no accounts or authentication. Do not expose it to the public internet. Public usernames and games are fetched only when you ask for them.
+> **Privacy and exposure:** this app has no accounts or authentication. If you put it online, anyone with the link can use it and can see the shared game library. Do not put private data in a public instance. Public usernames and games are fetched only when you ask for them.
+
+---
+
+## Deploy on Render
+
+The repository includes a `Dockerfile` that installs Stockfish and a `render.yaml` blueprint. You do not need this if you only run the app on your own PC.
+
+1. Push this repository to GitHub.
+2. Create a free account at <https://render.com> and connect your GitHub account.
+3. Choose **New → Blueprint**, pick the repository, and click **Apply**. Render reads `render.yaml` and builds the Docker image.
+4. When the build finishes, Render gives you a public link such as `https://coach-nikos.onrender.com`. Open it on any device.
+
+Without a blueprint, you can also choose **New → Web Service**, pick the repository, set **Language** to **Docker**, and add the environment variable `STOCKFISH_PATH=/usr/games/stockfish`.
+
+Free plan limits:
+
+- The service sleeps after 15 minutes without visitors. The next visit takes about a minute to wake it.
+- There is no persistent disk. Saved games and patterns are lost when the service restarts or redeploys. For permanent storage, use a paid instance with a disk mounted at `/var/data` and set `CHESS_COACH_DB=/var/data/chess_coach.sqlite3` (see the comments in `render.yaml`).
+- The CPU share is small, so Stockfish analysis is slow. Choose **Quick** depth in the UI.
+- There are no accounts. Anyone with the link shares the same game library.
 
 ---
 

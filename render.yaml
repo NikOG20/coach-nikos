@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: coach-nikos
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/engine
+    autoDeploy: true
+    envVars:
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish
+
+# Free plan notes:
+# - The app sleeps after 15 minutes without visitors. The next visit takes
+#   about a minute to wake it.
+# - There is no persistent disk on the free plan. Games saved in SQLite are
+#   lost when the service restarts or redeploys.
+# - Free instances have a small CPU share, so analysis is slow. Pick "Quick"
+#   depth in the UI for faster reviews.
+#
+# To keep games permanently, upgrade the instance and add a disk mounted at
+# /var/data, then set CHESS_COACH_DB=/var/data/chess_coach.sqlite3:
+#
+#    envVars:
+#      - key: STOCKFISH_PATH
+#        value: /usr/games/stockfish
+#      - key: CHESS_COACH_DB
+#        value: /var/data/chess_coach.sqlite3
+#    disk:
+#      name: coach-data
+#      mountPath: /var/data
+#      sizeGB: 1
